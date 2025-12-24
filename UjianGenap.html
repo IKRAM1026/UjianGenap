@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ujian Akhir</title>
+</head>
+<body>
+
+<script>
+
+let totalTransaksi = parseInt(prompt("Masukan Total Transaksi"))
+
+let jenisBaju = []
+let hargaSatuan = []
+let jumlahBaju = []
+let sesiPembelian = []
+
+let totalPendapatan = 0
+let totalDiskon = 0
+
+for (let i = 0; i < totalTransaksi; i++) {
+
+    jenisBaju[i] = prompt("Masukan Jenis Baju")
+    hargaSatuan[i] = parseInt(prompt("Masukan Harga Satuan"))
+    jumlahBaju[i] = parseInt(prompt("Masukan Jumlah Baju"))
+    sesiPembelian[i] = prompt("Masukan Sesi (pagi / siang / malam)")
+
+    let totalHarga = hargaSatuan[i] * jumlahBaju[i]
+    let diskon = 0
+
+   
+    if (sesiPembelian[i] === "siang") {
+        diskon = 0
+    }else if (sesiPembelian[i] === "pagi") {
+	if (jumlahBaju[i] < 10) {
+            diskon = 0
+    }else if (jumlahBaju[i] <= 20) {
+			diskon = jumlahBaju[i] * hargaSatuan[i] * 0.05
+	}else if (jumlahBaju[i] <= 30) {
+            diskon =(10 * hargaSatuan[i] * 0.05) +((jumlahBaju[i] - 10) * hargaSatuan[i] * 0.07)
+	}else if (jumlahBaju[i] <= 40) {
+            diskon =(10 * hargaSatuan[i] * 0.05) +(10 * hargaSatuan[i] * 0.07) +((jumlahBaju[i] - 20) * hargaSatuan[i] * 0.15)
+    }else {
+            diskon =(10 * hargaSatuan[i] * 0.05) +(10 * hargaSatuan[i] * 0.07) +(10 * hargaSatuan[i] * 0.15) +((jumlahBaju[i] - 30) * hargaSatuan[i] * 0.25)
+        }
+    }else if (sesiPembelian[i] === "malam") {
+	if (jumlahBaju[i] <= 10) {
+            diskon = totalHarga * 0.05
+    }else if (jumlahBaju[i] <= 20) {
+            diskon =(10 * hargaSatuan[i] * 0.18) +((jumlahBaju[i] - 10) * hargaSatuan[i] * 0.25)
+	}else {
+       diskon =	(10 * hargaSatuan[i] * 0.15) +
+                (10 * hargaSatuan[i] * 0.25) +
+                ((jumlahBaju[i] - 20) * hargaSatuan[i] * 0.35)
+    }
+    }
+
+    let totalBayar = totalHarga - diskon
+
+    totalPendapatan += totalBayar
+    totalDiskon += diskon
+
+    console.log("=== Transaksi Ke-" + (i + 1) + " ===")
+    console.log("Jenis Baju      : " + jenisBaju[i])
+    console.log("Harga Satuan   : " + hargaSatuan[i])
+    console.log("Jumlah Baju    : " + jumlahBaju[i])
+    console.log("Sesi           : " + sesiPembelian[i])
+    console.log("Total Harga    : Rp " + totalHarga)
+    console.log("Diskon         : Rp " + diskon)
+    console.log("Total Bayar    : Rp " + totalBayar)
+    console.log(" ")
+}
+
+let rataRata = totalPendapatan / totalTransaksi
+
+console.log("=== REKAP AKHIR PENJUALAN ===")
+console.log("Total Transaksi : " + totalTransaksi)
+console.log("Total Diskon     : Rp " + totalDiskon)
+console.log("Total Pendapatan: Rp " + totalPendapatan)
+console.log("Rata-rata       : Rp " + rataRata)
+
+</script>
+
+</body>
+</html>
